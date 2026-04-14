@@ -112,13 +112,13 @@ def start_clicking(mouse_item=None, mouse_craft=None):
             if regex.search(r, raw_text, flags=regex.IGNORECASE | regex.DOTALL):
                 matched_regex.append(j)
 
-        item_name = m.group(1).strip() if (m := regex.search(r"Rarity:.+\n(.+)", raw_text)) else "ERROR" 
+        item_name = m.group(1).strip() if (m := regex.search(r"Rarity:.+\n(.+)", raw_text)) else "[bold red]ERROR[/]" 
         if item_name == previous_item_name:
             same_item_count += 1
         else:
             same_item_count = 0
         if same_item_count >= SAME_ITEM_NAME_LIMIT:
-            console.print(f"[bold blue][!][/] [bold red]Detected {same_item_count} consecutive items with the same name.[/]")
+            console.print(f"[bold red][!][/] Detected {same_item_count} consecutive items with the same name!")
             safe_exit()
             return
         previous_item_name = item_name
@@ -144,7 +144,7 @@ def start_clicking(mouse_item=None, mouse_craft=None):
         highlight=False)
         
         if len(matched_regex) >= REGEX_COUNT:       
-            console.print(f"[bold blue][!][/] [bold green]Minimum match of {REGEX_COUNT} reached![/]")
+            console.print(f"[bold blue][!][/] Minimum match of {REGEX_COUNT} reached!")
             safe_exit()
             return
 
@@ -178,7 +178,7 @@ def start_clicking(mouse_item=None, mouse_craft=None):
                 return
             time.sleep(0.01)
 
-    console.print("[bold blue][!][/] [bold red]Safety limit reached. Exiting.[/]")
+    console.print("[bold red][!][/] Safety limit reached!")
     safe_exit()
 
 # --- Main Listener ---
@@ -189,13 +189,13 @@ try:
     with open('config.toml', 'r') as f:
         config = toml.load(f)
 except FileNotFoundError:
-    console.print("[bold red]Error:[/] 'config.toml' not found in the script directory.")
+    console.print("[bold red][!] Error:[/] 'config.toml' not found in the script directory.")
     safe_exit()
 except toml.TomlDecodeError as e:
-    console.print(f"[bold red]Error:[/] Invalid TOML syntax in 'config.toml':\n[yellow]{e}[/]")
+    console.print(f"[bold red][!] Error:[/] Invalid TOML syntax in 'config.toml':\n[yellow]{e}[/]")
     safe_exit()
 except Exception as e:
-    console.print(f"[bold red]An unexpected error occurred while reading config:[/] {e}")
+    console.print(f"[bold red][!] Error:[/] An unexpected error occurred while reading config: {e}")
     safe_exit()
 
 MODE        = config["spam"]["mode"]
@@ -215,7 +215,11 @@ ADVANCED_ITEM_DESCRIPTION = config["advanced"]["advanced_item_description"]
 EXIT_KEY = 'esc'
 
 if MODE not in ("alt", "alch", "chaos", "harvest"):
-    console.print("[bold red]Invalid \"mode\" in config.toml.[/]")
+    console.print("[bold red][!] Error:[/] Invalid \"mode\" in config.toml.")
+    safe_exit()
+
+if REGEX_COUNT > len(REGEX):
+    console.print("[bold red][!] Error:[/] Regex count is greater than the number of provided regex patterns.")
     safe_exit()
 
 # Main Listener Interface
