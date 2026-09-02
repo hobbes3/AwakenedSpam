@@ -63,18 +63,20 @@ cd AwakenedSpam
 
 ### 2. Install dependencies
 
-**Using pip:**
+**Using uv (recommended):**
 
-```bash
-pip install -r requirements.txt
-```
-
-**Using uv (faster alternative):**
-
-If you have [uv](https://github.com/astral-sh/uv) installed:
+Install [uv](https://github.com/astral-sh/uv), then
 
 ```bash
 uv sync
+```
+
+**Using pip:**
+
+Install [Python](https://www.python.org/downloads/), then
+
+```bash
+pip install -r requirements.txt
 ```
 
 ## Usage
@@ -85,13 +87,21 @@ Copy `config.toml.default` to `config.toml` and configure your settings (see [Co
 
 ### 2. Launch the script
 
+If using `uv`:
+
+```bash
+uv run python AwakenedSpam.py
+```
+
+or
+
 ```bash
 python AwakenedSpam.py
 ```
 
 ### 3. In-game workflow
 
-Once the script is running and waiting for the hotkey to start (for `alt`, `alch`, and `chaos`):
+Once the script is running and waiting for the hotkey to start (for `alt`, `alch`, `chaos`, and `chaos_same`):
 
 1. Switch to your Path of Exile window.
 2. Open your crafting panel (inventory, currency tab, etc).
@@ -123,7 +133,7 @@ spam = { mode="alt", count=1, regex=["life", "speed"], aug_prefix=true }
 ```
 
 - **`spam`** - A one-line rule that defines the spamming session.
-  - **`mode`** - Set to either `"alt"` (alteration orb), `"alch"` (alchemy orb), `"chaos"` (chaos orb), or `"harvest"` (horticrafting station).
+  - **`mode`** - Set to either `"alt"` (alteration orb), `"alch"` (alchemy orb), `"chaos"` (chaos orb), `"chaos_same"` (same as `"chaos"` but ignores the `same_item_name_limit` safety), or `"harvest"` (horticrafting station).
   - **`count`** (_optional_ defaults to `1`) - The minimum number of regex that the item must match. For example, `count=3` means at least 3 of the supplied regex must match.
   - **`regex`** - A list of regex strings. The regex already has the **case-insensitive** (`c`) and **single-line** (`s`) flag.
   - **`aug_prefix`** (_optional_ defaults to `false`) - For `mode="alt"`: Use augmentation orbs to fill empty prefix slots (set to `true` or `false`).
@@ -162,6 +172,12 @@ spam = { mode="chaos", regex=["prefix"] }
 ```
 
 Match any item that has a prefix (since the word `Prefix` will show up in the advanced item description).
+
+```toml
+spam = { mode="chaos_same", regex=["rage"] }
+```
+
+Same as `chaos`, but it ignores the `same_item_name_limit` safety check so you can keep rolling the same item name without the script exiting.
 
 ```toml
 spam = { mode="alt", regex=["\\(9-12\\)% increased str"], aug_suffix=true}
@@ -256,7 +272,7 @@ item_descripton = "advanced"
 
 - **Adjust `interval_ms`** if the script is skipping clicks or you're getting kicked for spam.
   - The interval should at least be higher than the latency to the server realm.
-- **Comment out often used crafts** so that you can simply uncomment the `spam` line when you go back to it. 
+- **Comment out often used crafts** so that you can simply uncomment the `spam` line when you go back to it.
 - **Use a visible overlay** (ie, always-on-top PowerShell window or a 2nd monitor) to monitor progress.
 - **Test regex patterns** before large rolling sessions. One way to double check is to find a similar item on trade, go to their hideout, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>, and paste it in [regex101.com](https://regex.101]). Don't forget to enable the `i` (insensitive) and `s` (single line) flag.
 - **Check [Craft of Exile](https://www.craftofexile.com/)** to understand your odds of certain mods (and adjust `safety_limit` appropriately). And start with a low `safety_limit` to test configuration.

@@ -117,7 +117,7 @@ def start_clicking(mouse_item=None, mouse_craft=None):
             same_item_count += 1
         else:
             same_item_count = 0
-        if same_item_count >= SAME_ITEM_NAME_LIMIT:
+        if MODE != "chaos_same" and same_item_count >= SAME_ITEM_NAME_LIMIT:
             console.print(f"[bold red][!][/] Detected {same_item_count} consecutive items with the same name!")
             safe_exit()
             return
@@ -214,7 +214,7 @@ ADVANCED_ITEM_DESCRIPTION = config["advanced"]["advanced_item_description"]
 
 EXIT_KEY = 'esc'
 
-if MODE not in ("alt", "alch", "chaos", "harvest"):
+if MODE not in ("alt", "alch", "chaos", "chaos_same", "harvest"):
     console.print("[bold red][!] Error:[/] Invalid \"mode\" in config.toml.")
     safe_exit()
 
@@ -232,7 +232,7 @@ if MODE == "alt":
 console.print(f"Safety limit: {SAFETY_LIMIT} | Same item name limit: {SAME_ITEM_NAME_LIMIT}")
 console.print(f"Reroll interval: {REROLL_INTERVAL_MS} ms | Action_interval: {ACTION_INTERVAL_MS} ms")
 
-if MODE in ("alt", "alch", "chaos"):
+if MODE in ("alt", "alch", "chaos", "chaos_same"):
     if MODE == "alt":
         orb_name = "an ORB OF ALTERATION"
     elif MODE == "alch":

@@ -1,5 +1,5 @@
 [base]
-spam = { mode="alt", regex=["melee stun", "per 10 str"], aug_prefix=true }
+spam = { mode="chaos_same", regex=["rage"] }
 
 [advanced]
 safety_limit = 10
