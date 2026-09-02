@@ -11,7 +11,7 @@ This script streamlines the tedious process of checking item affixes and rerolli
 
 ## Legal & Ethical Use
 
-This tool automates _mutiple in-game actions per input_. I created this for educational purposes, ie mostly testing out AI coding. Use responsibly:
+This tool automates _multiple in-game actions per input_. I created this for educational purposes, ie mostly testing out AI coding. Use responsibly:
 
 - Follow GGG's Terms of Service.
 - Use at your own risk.
@@ -258,7 +258,7 @@ safety_limit = 10
 same_item_name_limit = 5
 reroll_interval_ms = 100
 action_interval_ms = 50
-item_descripton = "advanced"
+item_description = "advanced"
 ```
 
 - **`hotkey`** - Hotkey to start the automation by holding Shift and pressing this key. Some good examples include `"="`, `"end"`, `"backspace"`, `"pageup"`, `"pagedown"`. **Avoid** keys that PoE uses like `"p"`, which opens the passive skill tree and close your crafting window.
