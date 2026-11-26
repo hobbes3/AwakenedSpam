@@ -1,5 +1,6 @@
 [base]
 spam = { mode="chaos_same", regex=["rage"] }
+# Optional regex flags, for example: flag=["IGNORECASE", "DOTALL"]
 
 [advanced]
 safety_limit = 10

@@ -90,7 +90,7 @@ Copy `config.toml.default` to `config.toml` and configure your settings (see [Co
 If using `uv`:
 
 ```bash
-uv run python AwakenedSpam.py
+uv run AwakenedSpam.py
 ```
 
 or
@@ -135,7 +135,8 @@ spam = { mode="alt", count=1, regex=["life", "speed"], aug_prefix=true }
 - **`spam`** - A one-line rule that defines the spamming session.
   - **`mode`** - Set to either `"alt"` (alteration orb), `"alch"` (alchemy orb), `"chaos"` (chaos orb), `"chaos_same"` (same as `"chaos"` but ignores the `same_item_name_limit` safety), or `"harvest"` (horticrafting station).
   - **`count`** (_optional_ defaults to `1`) - The minimum number of regex that the item must match. For example, `count=3` means at least 3 of the supplied regex must match.
-  - **`regex`** - A list of regex strings. The regex already has the **case-insensitive** (`c`) and **single-line** (`s`) flag.
+  - **`regex`** - A list of regex strings. By default, patterns are matched with no flags.
+  - **`flag`** (_optional_ defaults to no flags) - A list of Python `regex` flag names to apply to every pattern, such as `"IGNORECASE"` or `"DOTALL"`.
   - **`aug_prefix`** (_optional_ defaults to `false`) - For `mode="alt"`: Use augmentation orbs to fill empty prefix slots (set to `true` or `false`).
   - **`aug_suffix`** (_optional_ defaults to `false`) - For `mode="alt"`: Same, but with suffix (set to `true` or `false`).
 
@@ -148,6 +149,26 @@ Also, remember that the regex matches on the _advanced_ item description by defa
 **Regex Examples:**
 
 All examples against `advanced_item_description = true` in `config.toml`.
+
+To enable flags, add them to the `spam` option:
+
+```toml
+spam = { mode="chaos", regex=["foo"], flag=["IGNORECASE", "DOTALL"] }
+```
+
+Flag names are the constants provided by the Python `regex` package. If `flag` is omitted, no flags are applied.
+
+Common flags include:
+
+- **`IGNORECASE`** - Match letters without considering upper- or lowercase differences.
+- **`DOTALL`** - Make `.` match newline characters as well.
+- **`MULTILINE`** - Make `^` and `$` match the start and end of each line, not just the whole description.
+- **`VERBOSE`** - Ignore unescaped whitespace and allow comments in the regex pattern.
+- **`ASCII`** - Use ASCII-only character matching for constructs such as `\w`, `\d`, and `\s`.
+- **`BESTMATCH`** - Return the best fuzzy match instead of the first acceptable match.
+- **`ENHANCEMATCH`** - Improve the quality of fuzzy matches after a match is found.
+- **`POSIX`** - Use leftmost-longest matching.
+- **`REVERSE`** - Search backwards through the item description.
 
 ```toml
 spam = { mode="alch", regex=["speed"] }

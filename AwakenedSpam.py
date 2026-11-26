@@ -109,7 +109,7 @@ def start_clicking(mouse_item=None, mouse_craft=None):
 
         matched_regex = []
         for j, r in enumerate(REGEX):
-            if regex.search(r, raw_text, flags=regex.IGNORECASE | regex.DOTALL):
+            if regex.search(r, raw_text, flags=REGEX_FLAGS):
                 matched_regex.append(j)
 
         item_name = m.group(1).strip() if (m := regex.search(r"Rarity:.+\n(.+)", raw_text)) else "[bold red]ERROR[/]" 
@@ -201,6 +201,15 @@ except Exception as e:
 MODE        = config["spam"]["mode"]
 REGEX_COUNT = config["spam"].get("count", 1)
 REGEX       = config["spam"]["regex"]
+REGEX_FLAG_NAMES = config["spam"].get("flag", [])
+
+try:
+    REGEX_FLAGS = regex.RegexFlag(0)
+    for flag_name in REGEX_FLAG_NAMES:
+        REGEX_FLAGS |= getattr(regex, flag_name)
+except (AttributeError, TypeError):
+    console.print(f"[bold red][!] Error:[/] Invalid regex flag in config.toml: {flag_name}")
+    safe_exit()
 
 ALT_AUG_PREFIX = config["spam"].get("aug_prefix", False)
 ALT_AUG_SUFFIX = config["spam"].get("aug_suffix", False)
