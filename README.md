@@ -71,6 +71,12 @@ Install [uv](https://github.com/astral-sh/uv), then
 uv sync
 ```
 
+or just run the script the first time:
+
+```bash
+uv run AwakenedSpam.py
+```
+
 **Using pip:**
 
 Install [Python](https://www.python.org/downloads/), then
@@ -123,17 +129,16 @@ For `harvest`:
 
 Edit `config.toml` to customize behavior:
 
-### [base] section
+### Main section
 
 Controls the core rolling behavior and item matching.
 
 ```toml
-[base]
-spam = { mode="alt", count=1, regex=["life", "speed"], aug_prefix=true }
+spam = { mode="alt", count=1, regex=['Life', 'Speed'], aug_prefix=true }
 ```
 
 - **`spam`** - A one-line rule that defines the spamming session.
-  - **`mode`** - Set to either `"alt"` (alteration orb), `"alch"` (alchemy orb), `"chaos"` (chaos orb), `"chaos_same"` (same as `"chaos"` but ignores the `same_item_name_limit` safety), or `"harvest"` (horticrafting station).
+  - **`mode`** - Set to either `"alt"` (alteration orb), `"alch"` (alchemy orb), `"chaos"` (chaos orb), `"chaos_same"` (same as `"chaos"` but ignores the `same_item_name_limit` safety), or `"harvest"` (horticrafting station). `"chaos_same"` is for when the item name doesn't change like eldritch implicit currencies.
   - **`count`** (_optional_ defaults to `1`) - The minimum number of regex that the item must match. For example, `count=3` means at least 3 of the supplied regex must match.
   - **`regex`** - A list of regex strings. By default, patterns are matched with no flags.
   - **`flag`** (_optional_ defaults to no flags) - A list of Python `regex` flag names to apply to every pattern, such as `"IGNORECASE"` or `"DOTALL"`.
@@ -153,10 +158,10 @@ All examples against `advanced_item_description = true` in `config.toml`.
 To enable flags, add them to the `spam` option:
 
 ```toml
-spam = { mode="chaos", regex=["foo"], flag=["IGNORECASE", "DOTALL"] }
+spam = { mode="chaos", regex=['speed'], flag=["IGNORECASE", "DOTALL"] }
 ```
 
-Flag names are the constants provided by the Python `regex` package. If `flag` is omitted, no flags are applied.
+Flag names are the constants provided by the Python `regex` package. If `flag` is omitted, then no flags are applied. Pay attention to the use of TOML string types `'`, `"`, and `'''` for `regex`. I recommend `'` for most regex unless you need to match a single quote, then use `'''`.
 
 Common flags include:
 
@@ -171,46 +176,48 @@ Common flags include:
 - **`REVERSE`** - Search backwards through the item description.
 
 ```toml
-spam = { mode="alch", regex=["speed"] }
+spam = { mode="alch", regex=['Speed'] }
 ```
 
-Match any item that says "speed" anywhere like `25% increased Movement Speed` or `19% increased Attack Speed`.
+Match any item that says "speed" anywhere like `25% increased Movement Speed` or `19% increased Attack Speed`. Note the capitalization of `'Speed'`. `'speed'` will _not_ match unless you also add the `"IGNORECASE"` flag.
 
 ```toml
-spam = { mode="alt", regex=["merciless", "dictator"], aug_prefix=true }
+spam = { mode="alt", regex=['Merciless', 'Dictator'], aug_prefix=true }
 ```
 
 Match either the mod `Merciless` or `Dictator` (for physical damage weapons). Since those two mods only rolls on prefix, we set `aug_prefix=true` to save alterations orbs.
 
 ```toml
-spam = { mode="alt", regex=["merciless|dictator"], aug_prefix=true }
+spam = { mode="alt", regex=['Merciless|Dictator'], aug_prefix=true }
 ```
 
 Same as above, but using regex's OR expression `|` instead.
 
 ```toml
-spam = { mode="chaos", regex=["prefix"] }
+spam = { mode="chaos", regex=['Prefix'] }
 ```
 
 Match any item that has a prefix (since the word `Prefix` will show up in the advanced item description).
 
 ```toml
-spam = { mode="chaos_same", regex=["rage"] }
+spam = { mode="chaos_same", regex=['Rage'] }
 ```
 
-Same as `chaos`, but it ignores the `same_item_name_limit` safety check so you can keep rolling the same item name without the script exiting.
+Same as `chaos`, but it ignores the `same_item_name_limit` safety check so you can keep rolling the same item name without the script exiting. In this case, this is looking for `Gain 1 Rage on Attack Hit` Exarch implicit.
 
 ```toml
-spam = { mode="alt", regex=["\\(9-12\\)% increased str"], aug_suffix=true}
+spam = { mode="alt", regex=['\(9-12\)% increased Str'], aug_suffix=true}
 ```
 
 Match only on tier 1 Warlord amulet mod `% increased Strength`, which is from 9% to 12%. Note how the backslash has to be escaped inside the double quotes. Also, this mod only appears as a suffix.
 
 ```toml
-spam = { mode="alch", count=2, regex=["equal to", "conquest.+conquest", "warlord's"] }
+spam = { mode="alch", count=2, regex=['equal to', 'Conquest.+Conquest', '''Warlord's'''] }
 ```
 
 Match a Warlord helmet that has `Gain Accuracy Rating equal to your Strength` _and_ any other Warlord mod (either prefix or suffix). Note that `conquest` in the regex is repeated twice since the `Gain Accuracy...` mod is already `of the Conquest` suffix. This is useful for elevating a mod using an orb of dominance.
+
+Note that we use triple single quotes `'''` in `'''Warlord's'''` otherwise we have to escape the single quote. So other valid possibilities are `"Warlord's"` or `'Warlord\'s'`.
 
 ### An example of an advanced item description:
 
