@@ -129,7 +129,9 @@ def start_clicking(mouse_item=None, mouse_craft=None):
         if MODE == "alt":
             has_prefix = "Prefix" in raw_text
             has_suffix = "Suffix" in raw_text
-            if (ALT_AUG_PREFIX and not has_prefix) or (ALT_AUG_SUFFIX and not has_suffix):
+            if len(matched_regex) >= REGEX_COUNT - 1 and (
+                (ALT_AUG_PREFIX and not has_prefix) or (ALT_AUG_SUFFIX and not has_suffix)
+            ):
                 augment = True
                 extra_info = f"- [yellow]augmenting...[/]"
 
@@ -225,6 +227,10 @@ EXIT_KEY = 'esc'
 
 if MODE not in ("alt", "alch", "chaos", "chaos_same", "harvest"):
     console.print("[bold red][!] Error:[/] Invalid \"mode\" in config.toml.")
+    safe_exit()
+
+if MODE == "alt" and REGEX_COUNT > 2:
+    console.print("[bold red][!] Error:[/] Regex count cannot be greater than 2 for mode=\"alt\".")
     safe_exit()
 
 if REGEX_COUNT > len(REGEX):

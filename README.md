@@ -139,10 +139,10 @@ spam = { mode="alt", count=1, regex=['Life', 'Speed'], aug_prefix=true }
 
 - **`spam`** - A one-line rule that defines the spamming session.
   - **`mode`** - Set to either `"alt"` (alteration orb), `"alch"` (alchemy orb), `"chaos"` (chaos orb), `"chaos_same"` (same as `"chaos"` but ignores the `same_item_name_limit` safety), or `"harvest"` (horticrafting station). `"chaos_same"` is for when the item name doesn't change like eldritch implicit currencies.
-  - **`count`** (_optional_ defaults to `1`) - The minimum number of regex that the item must match. For example, `count=3` means at least 3 of the supplied regex must match.
+  - **`count`** (_optional_ defaults to `1`) - The minimum number of regex that the item must match. For example, `count=3` means at least 3 of the supplied regex must match. For `mode="alt"`, `count` cannot be greater than `2`.
   - **`regex`** - A list of regex strings. By default, patterns are matched with no flags.
   - **`flag`** (_optional_ defaults to no flags) - A list of Python `regex` flag names to apply to every pattern, such as `"IGNORECASE"` or `"DOTALL"`.
-  - **`aug_prefix`** (_optional_ defaults to `false`) - For `mode="alt"`: Use augmentation orbs to fill empty prefix slots (set to `true` or `false`).
+  - **`aug_prefix`** (_optional_ defaults to `false`) - For `mode="alt"`: Use augmentation orbs to fill empty prefix slots (set to `true` or `false`). Augmentations are only used the item matches `count - 1` regex, meaning for `count=2`, one regex must match before augmentation.
   - **`aug_suffix`** (_optional_ defaults to `false`) - For `mode="alt"`: Same, but with suffix (set to `true` or `false`).
 
 ⚠️ **Important about regex:**
