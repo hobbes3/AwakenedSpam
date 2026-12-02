@@ -200,7 +200,7 @@ spam = { mode="chaos", regex=['Prefix'] }
 Match any item that has a prefix (since the word `Prefix` will show up in the advanced item description).
 
 ```toml
-spam = { mode="chaos_same", regex=['Rage'] }
+spam = { mode="chaos_same", regex=['Rage on Attack'] }
 ```
 
 Same as `chaos`, but it ignores the `same_item_name_limit` safety check so you can keep rolling the same item name without the script exiting. In this case, this is looking for `Gain 1 Rage on Attack Hit` Exarch implicit.
